@@ -1,0 +1,73 @@
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+class Equation {
+public:
+    virtual void Roots() = 0;
+    virtual ~Equation() {}
+};
+
+class Linear : public Equation {
+private:
+    double _a;
+    double _b;
+public:
+    Linear(double a, double b) : _a(a), _b(b) {}
+    void Roots() {
+        if (_a == 0) {
+            cout << "No roots" << endl;
+        } else {
+            cout << "Root: " << -_b / _a << endl;
+        }
+    }
+};
+
+class Quadratic : public Equation {
+private:
+    double _a;
+    double _b;
+    double _c;
+public:
+    Quadratic(double a, double b, double c) : _a(a), _b(b), _c(c) {}
+    void Roots() {
+        if (_a == 0) {
+            if (_b == 0) {
+                cout << "No roots" << endl;
+            } else {
+                cout << "Root: " << -_c / _b << endl;
+            }
+            return;
+        }
+        double d = _b * _b - 4 * _a * _c;
+        if (d < 0) {
+            cout << "No real roots" << endl;
+        } else if (d == 0) {
+            cout << "Root: " << -_b / (2 * _a) << endl;
+        } else {
+            double x1 = (-_b + sqrt(d)) / (2 * _a);
+            double x2 = (-_b - sqrt(d)) / (2 * _a);
+            cout << "Roots: " << x1 << " and " << x2 << endl;
+        }
+    }
+};
+
+int main() {
+    Equation* e;
+
+    cout << "Enter a and b for linear equation (ax + b = 0): ";
+    double a1, b1;
+    cin >> a1 >> b1;
+    Linear l(a1, b1);
+    e = &l;
+    e->Roots();
+
+    cout << "Enter a, b and c for quadratic equation (ax^2 + bx + c = 0): ";
+    double a2, b2, c2;
+    cin >> a2 >> b2 >> c2;
+    Quadratic q(a2, b2, c2);
+    e = &q;
+    e->Roots();
+
+    return 0;
+}
